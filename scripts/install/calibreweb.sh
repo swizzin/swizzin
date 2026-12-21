@@ -28,7 +28,7 @@ else
     swizdb set "calibre/library_path" "$CALIBRE_LIBRARY_PATH"
 fi
 
-if [[ ! -f /install/.calibre.lock ]]; then    # If it's not installed from swizzin
+if [[ ! -f /install/.calibre.lock ]]; then # If it's not installed from swizzin
     if [ ! -e "$CALIBRE_LIBRARY_PATH" ]; then # If the default location does not exist OR the variable is not set...
         echo_warn "Calibre not installed, and no alternative library path is specified."
         echo_info "While having a calibre library is functionally required to use calibreweb, the calibreweb installer will not fail without it. You can create a calibre library at a later stage."
@@ -143,9 +143,9 @@ _post_libdir() {
     curl -s -k 'http://127.0.0.1:8083/basicconfig' -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8' --compressed -H 'Content-Type: application/x-www-form-urlencoded' -H 'Connection: keep-alive' \
         --data-urlencode "config_calibre_dir=$CALIBRE_LIBRARY_PATH" \
         --data-urlencode "submit=" >> "$log" || {
-        echo_log_only "curl fucked"
-        return 1
-    }
+            echo_log_only "curl fucked"
+            return 1
+        }
     echo_progress_done "Library set"
 }
 
